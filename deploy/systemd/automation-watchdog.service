@@ -1,0 +1,25 @@
+[Unit]
+Description=Automation Watchdog (engine liveness + resource monitor)
+After=network-online.target
+
+[Service]
+Type=simple
+User=<APP_USER>
+Group=<APP_USER>
+WorkingDirectory=<APP_INSTALL_DIR>
+EnvironmentFile=/etc/<APP_NAME>/secrets.env
+Environment="APP_ENV=production"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=<APP_INSTALL_DIR>/.venv/bin/python -m src.entrypoints.run_watchdog
+Restart=always
+RestartSec=10
+
+StandardOutput=append:<APP_INSTALL_DIR>/logs/watchdog.log
+StandardError=append:<APP_INSTALL_DIR>/logs/watchdog.log
+
+MemoryMax=256M
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

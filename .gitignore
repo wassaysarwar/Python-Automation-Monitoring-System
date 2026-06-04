@@ -1,0 +1,52 @@
+# === SECRETS — NEVER COMMIT ===
+*.env
+.env.*
+!.env.example
+secrets/
+config/*.yaml
+!config/*.yaml.example
+!config.example.yaml
+
+# === RUNTIME DATA ===
+data/
+logs/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+
+# === PYTHON ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# === BUILD ARTIFACTS ===
+build/
+dist/
+*.egg
+
+# Config backups
+*.bak

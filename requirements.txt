@@ -1,0 +1,18 @@
+# Runtime dependencies for the automation framework.
+# Pinned to known-good versions for reproducible deployments.
+
+# Configuration
+PyYAML>=6.0
+
+# Scheduling
+APScheduler>=3.10
+
+# HTTP / API (alerting)
+requests>=2.31
+python-telegram-bot>=20.0
+
+# Time / calendar
+holidays>=0.40
+
+# System metrics (watchdog)
+psutil>=5.9

@@ -1,0 +1,61 @@
+# =============================================================
+# config.example.yaml — template config.
+# Copy to `config.yaml` and customize. Never commit real values.
+# =============================================================
+
+application:
+  name: automation-engine
+  version: "1.0.0"
+  timezone: UTC
+
+# Loop / scheduling cadence
+scheduler:
+  tick_interval_seconds: 1
+  max_concurrent_tasks: 4
+
+# Validation gate — guardrails on inputs and runtime state.
+validation:
+  enabled: true
+  fail_fast: true
+  # Halt the engine if any of these thresholds are exceeded.
+  thresholds:
+    max_runtime_errors_per_hour: 10
+    max_memory_pct: 85
+    max_disk_pct: 90
+
+# Monitoring — watchdog observes heartbeat freshness.
+monitoring:
+  heartbeat_max_age_seconds: 30
+  watchdog_poll_interval_seconds: 15
+  restart_on_stall: true
+
+# Alerting — Telegram channels (token + chat ids come from .env)
+alerting:
+  enabled: true
+  channels:
+    operations:
+      env_var: TELEGRAM_CHAT_ID_OPERATIONS
+      severity_min: INFO
+    reports:
+      env_var: TELEGRAM_CHAT_ID_REPORTS
+      severity_min: INFO
+    emergency:
+      env_var: TELEGRAM_CHAT_ID_EMERGENCY
+      severity_min: CRITICAL
+
+# Scheduled reporting cadence (UTC; pin to whatever timezone you want)
+reporting:
+  daily_at: "22:00"
+  weekly_on: "Sunday"
+  weekly_at: "23:00"
+  monthly_on: 1
+  monthly_at: "23:30"
+  retention_days: 90
+
+# Audit log retention
+audit:
+  enabled: true
+  retention_days: 365
+  log_to_db: true
+  log_to_file: true
+  file_path: ./logs/audit.log

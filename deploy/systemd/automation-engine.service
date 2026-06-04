@@ -1,0 +1,29 @@
+[Unit]
+Description=Automation Engine (main process)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<APP_USER>
+Group=<APP_USER>
+WorkingDirectory=<APP_INSTALL_DIR>
+EnvironmentFile=/etc/<APP_NAME>/secrets.env
+Environment="APP_ENV=production"
+Environment="PYTHONUNBUFFERED=1"
+StandardOutput=journal
+StandardError=journal
+ExecStart=<APP_INSTALL_DIR>/.venv/bin/python -m src.entrypoints.run_engine
+Restart=on-failure
+RestartSec=30
+
+# Resource limits
+MemoryMax=1500M
+LimitCORE=0
+
+# Security hardening (only as much as the workload allows — see notes
+# in deploy/runbooks/operations.md if you tighten ProtectHome / ProtectSystem)
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
